@@ -1,0 +1,28 @@
+// ============================================
+// LISTA DE ALUNOS AUTORIZADOS
+// ============================================
+// Adicione aqui o email do Gmail de cada aluno
+// que comprou o curso. Quando vender pra mais
+// gente, é só adicionar mais emails aqui e
+// fazer um novo deploy no Vercel.
+//
+// IMPORTANTE: usar email Gmail (Google login)
+// IMPORTANTE: tudo em minúsculas
+// ============================================
+
+export const ALUNOS_AUTORIZADOS = [
+  // Coloque você primeiro pra testar:
+  "contato@eusouthiagocesar.com.br", gustavo.guelpa@gmail.com           // <- TROQUE pelo SEU email Gmail
+  
+  // Depois adicione os alunos:
+  // "aluno1@gmail.com",
+  // "aluno2@gmail.com",
+];
+
+// Função pra verificar se um email tem acesso
+export function temAcesso(email) {
+  if (!email) return false;
+  return ALUNOS_AUTORIZADOS
+    .map(e => e.toLowerCase().trim())
+    .includes(email.toLowerCase().trim());
+}
